@@ -1,0 +1,29 @@
+[package]
+name = "dirtyfrag-ebpf-mitigation"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+anyhow = "1.0.102"
+env_logger = "0.11.10"
+libbpf-rs = "0.26.2"
+log = "0.4.29"
+tokio = { version = "1.52.1", features = [
+    "rt",
+    "macros",
+    "signal",
+    "net",
+    "time",
+] }
+skel-links-pin-macro = { path = "skel-links-pin-macro" }
+
+[build-dependencies]
+bindgen = "0.72.1"
+libbpf-cargo = "0.26.2"
+serde_json = "1.0.149"
+
+[profile.release]
+lto = "thin"
+opt-level = 3
+strip = "debuginfo"
